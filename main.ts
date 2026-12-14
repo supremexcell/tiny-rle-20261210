@@ -1,2 +1,2 @@
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
-readdirSync('/input').map(file => writeFileSync('/output/' + file.slice(0, -2) + 'out', readFileSync('/input/' + file, 'utf8').split('\n').slice(1).join('\n').replace(/(.)\1*/g, rows => rows.length + rows[0])))
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+readdirSync('/input').map(name => writeFileSync('/output/' + name.slice(0, -2) + 'out', readFileSync('/input/' + name, 'utf8').split('\n').slice(1).join('\n').replace(/(.)\1*/g, s => s.length + s[0])));
